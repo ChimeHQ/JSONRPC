@@ -5,6 +5,9 @@ import Glibc
 import Darwin.C
 #endif
 
+// `FileHandle.readabilityHandler` requires Dispatch (unavailable on WASI).
+#if canImport(Dispatch)
+
 extension FileHandle {
 	public var dataStream: AsyncStream<Data> {
 		let (stream, continuation) = AsyncStream<Data>.makeStream()
@@ -43,3 +46,5 @@ extension DataChannel {
 		return DataChannel(writeHandler: writeHandler, dataSequence: FileHandle.standardInput.dataStream)
 	}
 }
+
+#endif
